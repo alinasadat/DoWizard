@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B5DEFB">
+<title>Screen Seal · Do Wizard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif&family=Questrial&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kind speed bump, never a scold
+   IDEA: a wax seal on a letter: you can break it, but you have to mean it
+   PICTURE: the pause screen from the mood board; setup is a calm list of sealed apps
+   COLOUR and TYPE: sky ground, indigo ink, lilac dots, marigold sparks; Instrument Serif, Cinzel, Questrial
+   LAYOUT: one column, max 440px; pause screen fills the phone */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--sky:#B5DEFB;--indigo:#3F3381;--lilac:#E2A9EC;--gold:#FFBA57;--ink:#2a2163;--muted:#4e4785;--card:#fff;--line:#d9e9f7}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Questrial,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.wrap{max-width:440px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PAUSE SCREEN (seal.html?app=TikTok&max=6&open=tiktok://&os=ios) ============ -->
+<style>
+#pause{min-height:100dvh;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto}
+.x{align-self:flex-end;width:48px;height:48px;border:0;background:none;color:var(--indigo);display:grid;place-items:center;border-radius:14px;text-decoration:none}
+.x svg{width:26px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px}
+.mid svg.wand{width:96px;height:96px;margin-bottom:18px;animation:wig 2.4s ease-in-out infinite;transform-origin:30% 80%}
+@keyframes wig{50%{transform:rotate(-6deg)}}
+.ask{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,12vw,52px);line-height:1.05;color:var(--indigo);margin:0;text-wrap:balance}
+.left{margin:14px 0 10px;font-weight:700;color:var(--indigo)}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:260px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--lilac);border:2px solid var(--lilac)}
+.dots i.used{background:transparent;border-color:#9d93d6}
+.why{margin:18px 0 0;color:var(--muted);max-width:300px}
+.big{width:100%;min-height:56px;border:0;border-radius:99px;background:var(--indigo);color:#fff;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px}
+.big:disabled{opacity:.55;cursor:default}
+.big.blocked{background:#2a2163;opacity:1}
+.close{display:block;width:100%;min-height:48px;border:0;background:none;margin-top:6px;font-weight:700;color:var(--indigo);font-size:17px;text-align:center;line-height:48px;text-decoration:none}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 0}
+</style>
+<section id="pause" hidden>
+  <a class="x" href="./" aria-label="Close and go to Do Wizard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  <div class="mid">
+    <svg class="wand" viewBox="0 0 120 120" aria-hidden="true">
+      <line x1="30" y1="96" x2="76" y2="50" stroke="#3F3381" stroke-width="12" stroke-linecap="round"/>
+      <line x1="76" y1="50" x2="88" y2="38" stroke="#E2A9EC" stroke-width="12" stroke-linecap="round"/>
+      <g stroke="#FFBA57" stroke-width="6" stroke-linecap="round"><line x1="92" y1="14" x2="92" y2="26"/><line x1="106" y1="32" x2="118" y2="32"/><line x1="103" y1="21" x2="111" y2="13"/></g>
+    </svg>
+    <h1 class="ask" id="askTitle">Is this important?</h1>
+    <p class="left" id="left"></p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="why" id="why"></p>
+  </div>
+  <button class="big" id="openBtn" type="button" disabled></button>
+  <a class="close" href="./" id="closeBtn">Close</a>
+  <p class="note" id="pauseNote" hidden></p>
+</section>
+
+<!-- ============ SETUP ============ -->
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--indigo);font-family:Cinzel,serif;font-weight:700;text-decoration:none}
+.top{display:flex;align-items:center;gap:14px;margin:6px 0 6px}
+.top h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;line-height:1;color:var(--indigo);margin:0}
+.badge{width:64px;height:64px;border-radius:18px;background:var(--lilac);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 rgba(63,51,129,.2)}
+.badge svg{width:48px}
+.lede{color:var(--muted);margin:6px 0 20px}
+h2{font-family:Cinzel,Georgia,serif;font-size:19px;color:var(--indigo);margin:26px 0 10px}
+.app{background:var(--card);border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:10px;box-shadow:0 4px 0 var(--line)}
+.app-top{display:flex;align-items:center;gap:8px}
+.app-name{flex:1;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.step{display:flex;align-items:center;background:var(--sky);border-radius:14px}
+.step button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:700;color:var(--indigo)}
+.step span{min-width:2ch;text-align:center;font-weight:700}
+.app-sub{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.app-acts{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid var(--indigo);background:none;color:var(--indigo);border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.pill.solid{background:var(--indigo);color:#fff}
+.pill.del{border-color:transparent;color:var(--muted);margin-left:auto}
+.empty{background:var(--card);border-radius:18px;padding:18px;text-align:center;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:0;background:var(--card);border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;color:var(--indigo);box-shadow:0 3px 0 var(--line)}
+.chip:disabled{opacity:.4}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.add input{border:0;border-radius:14px;min-height:48px;padding:0 14px;font-size:16px;background:var(--card)}
+.add .more{grid-column:1/-1}
+.small{font-size:13px;color:var(--muted);margin:6px 2px 0}
+</style>
+<main class="wrap" id="setup" hidden>
+  <a class="back" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Do Wizard</a>
+  <div class="top">
+    <span class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 56V44a16 16 0 0 1 32 0v12" fill="none" stroke="#3F3381" stroke-width="10" stroke-linecap="round"/><rect x="34" y="54" width="52" height="44" rx="10" fill="#3F3381"/><circle cx="60" cy="72" r="6" fill="#E2A9EC"/><rect x="57" y="74" width="6" height="12" rx="3" fill="#E2A9EC"/></svg></span>
+    <h1>Screen Seal</h1>
+  </div>
+  <p class="lede">When you open a distracting app, Screen Seal asks “Is this important?” first. You choose how many opens each app gets a day.</p>
+
+  <h2>Sealed apps</h2>
+  <div id="apps"></div>
+
+  <h2>Add an app</h2>
+  <div class="chips" id="chips"></div>
+  <form class="add" id="addForm" autocomplete="off">
+    <input id="addName" placeholder="Another app's name" maxlength="30" aria-label="App name">
+    <button class="pill solid" type="submit">Add</button>
+    <input class="more" id="addLink" placeholder="Its app link, if you know it (e.g. tiktok://)" maxlength="80" aria-label="App link (optional)">
+  </form>
+  <p class="small">The app link lets “Open anyway” jump straight back into the app. Without one, you switch back yourself.</p>
+</main>
+
+<!-- ============ PHONE SETUP GUIDE ============ -->
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:700;color:var(--indigo)}
+.seg button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.guide{background:var(--card);border-radius:18px;padding:6px 16px 14px}
+.guide h3{font-family:Cinzel,Georgia,serif;font-size:16px;color:var(--indigo);margin:14px 0 4px}
+.guide ol{margin:0;padding-left:22px}.guide li{margin:6px 0}
+.guide b{color:var(--indigo)}
+.guide code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+.tip{background:var(--gold);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));background:var(--indigo);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;transition:transform .25s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="wrap" id="guideWrap" hidden style="padding-top:0">
+  <h2 style="margin-top:6px">Set it up on your phone</h2>
+  <div class="seg" role="group" aria-label="Phone type">
+    <button type="button" data-os="ios" aria-pressed="true">iPhone</button>
+    <button type="button" data-os="android" aria-pressed="false">Android</button>
+  </div>
+  <div class="guide" id="guideIos">
+    <p class="small" style="margin-top:12px">One-time setup in the <b>Shortcuts</b> app. It takes about 5 minutes. Name the two shortcuts exactly as shown.</p>
+    <h3>1 · Shortcut “Do Wizard Pass”</h3>
+    <ol>
+      <li>Shortcuts → <b>+</b>. Name it <code>Do Wizard Pass</code>.</li>
+      <li>Add <b>Text</b>. Inside it, insert the variable <b>Current Date</b>.</li>
+      <li>Add <b>Save File</b>. Turn off <b>Ask Where to Save</b>, set the path to <code>dowizard-pass.txt</code> and turn on <b>Overwrite If File Exists</b>.</li>
+      <li>Add <b>Open URLs</b> and set it to <b>Shortcut Input</b>.</li>
+    </ol>
+    <h3>2 · Shortcut “Do Wizard Seal”</h3>
+    <ol>
+      <li>New shortcut named <code>Do Wizard Seal</code>.</li>
+      <li>Add <b>Get File</b> from the Shortcuts folder, path <code>dowizard-pass.txt</code>. Turn off <b>Error If Not Found</b>.</li>
+      <li>Add <b>If</b> <b>File</b> <b>has any value</b>. Inside it add <b>Get Time Between Dates</b> (from <b>File</b> to <b>Current Date</b>, in <b>Seconds</b>), then another <b>If</b> that time <b>is less than 90</b> → <b>Stop This Shortcut</b>.</li>
+      <li>After both Ifs, add <b>Open URLs</b> and set it to <b>Shortcut Input</b>.</li>
+    </ol>
+    <h3>3 · One automation per app</h3>
+    <ol>
+      <li>Shortcuts → <b>Automation</b> → <b>+</b> → <b>App</b>. Pick the app, tick <b>Is Opened</b>, choose <b>Run Immediately</b>.</li>
+      <li><b>New Blank Automation</b> → add <b>Text</b> and paste that app's link (the <b>Copy link</b> button above).</li>
+      <li>Add <b>Run Shortcut</b> → <b>Do Wizard Seal</b>, with <b>Text</b> as the input.</li>
+    </ol>
+    <p class="tip">Why two shortcuts? When you tap “Open anyway”, Do Wizard Pass gives you 90 seconds to get into the app without the Seal popping up again.</p>
+  </div>
+  <div class="guide" id="guideAndroid" hidden>
+    <p class="small" style="margin-top:12px">Android has no built-in “when an app opens” trigger, so you need an automation app. These steps use <b>Tasker</b>. MacroDroid works the same way.</p>
+    <h3>For each sealed app</h3>
+    <ol>
+      <li>Tasker → <b>Profiles</b> → <b>+</b> → <b>Application</b> → pick the app.</li>
+      <li>New task → <b>+</b> → <b>Net</b> → <b>Browse URL</b>. Paste that app's link (the <b>Copy link</b> button above).</li>
+      <li>Long-press the profile → <b>Properties</b> → set <b>Cooldown Time</b> to <b>1 minute</b>.</li>
+    </ol>
+    <p class="tip">The cooldown is what lets “Open anyway” take you into the app without the Seal popping up again.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)}
+const PRESETS=[['TikTok','tiktok://'],['Instagram','instagram://'],['YouTube','youtube://'],['X','twitter://'],['Reddit','reddit://'],['Snapchat','snapchat://']];
+const BREATH=5; // seconds before "Open anyway" unlocks
+const params=new URLSearchParams(location.search);
+
+/* ---------- pause screen ---------- */
+function showPause(){
+  const app=(params.get('app')||'this app').slice(0,30);
+  const max=Math.max(1,Math.min(20,parseInt(params.get('max'))||5));
+  const link=params.get('open')||'';
+  const os=params.get('os')==='android'?'android':'ios';
+  const preview=params.has('preview');
+  const key='dw-seal-used-'+app.toLowerCase();
+  let rec=preview?{day:today(),used:0}:store.get(key,{day:today(),used:0});
+  if(rec.day!==today())rec={day:today(),used:0};
+  const left=()=>Math.max(0,max-rec.used);
+  $('#pause').hidden=false;document.title='Is this important?';
+
+  function draw(){
+    const l=left();
+    $('#left').textContent=`${app} ${l}/${max} left`;
+    $('#dots').innerHTML=Array.from({length:max},(_,i)=>`<i class="${i<l?'':'used'}"></i>`).join('');
+    $('#dots').setAttribute('aria-label',`${l} of ${max} opens left today`);
+    const b=$('#openBtn');
+    if(l===0){
+      b.textContent='Blocked';b.disabled=true;b.classList.add('blocked');
+      $('#askTitle').textContent='Sealed for today';
+      $('#why').textContent=`You've used all of today's ${app} opens. It unlocks again tomorrow.`;
+    }else{
+      $('#why').textContent='Take a breath. If it can wait, tap Close.';
+    }
+  }
+  draw();
+  if(left()===0)return;
+  const b=$('#openBtn');let n=BREATH;
+  const tick=()=>{if(n>0){b.textContent=`Breathe… ${n}`;n--;setTimeout(tick,1000)}else{b.disabled=false;b.textContent=`Open ${app} anyway`}};
+  tick();
+  b.addEventListener('click',()=>{
+    rec.used++;if(!preview)store.set(key,rec);draw();b.disabled=true;
+    if(preview){toast(`Preview: in real use this would open ${app}.`);return}
+    if(!link){$('#pauseNote').hidden=false;$('#pauseNote').textContent=`Okay! Switch back to ${app}. You have about a minute before the Seal comes back.`;return}
+    location.href=os==='ios'
+      ?'shortcuts://run-shortcut?name='+encodeURIComponent('Do Wizard Pass')+'&input=text&text='+encodeURIComponent(link)
+      :link;
+  });
+}
+
+/* ---------- setup ---------- */
+let apps=store.get('dw-seal-apps',null);
+if(!Array.isArray(apps))apps=[{name:'TikTok',max:6,link:'tiktok://'}];
+let os=store.get('dw-seal-os',/android/i.test(navigator.userAgent)?'android':'ios');
+const save=()=>store.set('dw-seal-apps',apps);
+const base=()=>location.href.split(/[?#]/)[0];
+const linkFor=a=>`${base()}?app=${encodeURIComponent(a.name)}&max=${a.max}${a.link?'&open='+encodeURIComponent(a.link):''}&os=${os}`;
+
+function renderSetup(){
+  $('#apps').innerHTML=apps.length?apps.map((a,i)=>`
+   <div class="app">
+    <div class="app-top"><span class="app-name">${esc(a.name)}</span>
+     <span class="step" aria-label="Opens per day"><button type="button" data-dec="${i}" aria-label="Fewer opens">−</button><span>${a.max}</span><button type="button" data-inc="${i}" aria-label="More opens">+</button></span></div>
+    <div class="app-sub">${a.max} open${a.max>1?'s':''} a day${a.link?'':' · no app link'}</div>
+    <div class="app-acts"><button class="pill solid" type="button" data-copy="${i}">Copy link</button><a class="pill" href="${esc(linkFor(a))}&preview=1">Preview</a><button class="pill del" type="button" data-del="${i}">Remove</button></div>
+   </div>`).join(''):'<div class="empty">No apps sealed yet. Add one below.</div>';
+  const have=new Set(apps.map(a=>a.name.toLowerCase()));
+  $('#chips').innerHTML=PRESETS.map(([n],i)=>`<button class="chip" type="button" data-pre="${i}" ${have.has(n.toLowerCase())?'disabled':''}>+ ${n}</button>`).join('');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os));
+  $('#guideIos').hidden=os!=='ios';$('#guideAndroid').hidden=os!=='android';
+}
+function showSetup(){
+  $('#setup').hidden=false;$('#guideWrap').hidden=false;renderSetup();
+  $('#apps').addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.inc){apps[d.inc].max=Math.min(20,apps[d.inc].max+1)}
+    else if(d.dec){apps[d.dec].max=Math.max(1,apps[d.dec].max-1)}
+    else if(d.del){apps.splice(d.del,1)}
+    else if(d.copy){try{await navigator.clipboard.writeText(linkFor(apps[d.copy]));toast('Link copied. Paste it into your automation.')}catch(err){toast('Copy was blocked. Long-press Preview and copy its link instead.')}return}
+    save();renderSetup();
+    if(d.inc||d.dec)toast('Copy the link again and update that app\'s automation.');
+  });
+  $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const [name,link]=PRESETS[b.dataset.pre];apps.push({name,max:5,link});save();renderSetup()});
+  $('#addForm').addEventListener('submit',e=>{
+    e.preventDefault();const name=$('#addName').value.trim();if(!name)return;
+    if(apps.some(a=>a.name.toLowerCase()===name.toLowerCase())){toast('That app is already sealed.');return}
+    let link=$('#addLink').value.trim();if(link&&!/^[a-z][a-z0-9+.-]*:/i.test(link))link+='://';
+    apps.push({name:name.slice(0,30),max:5,link});$('#addName').value='';$('#addLink').value='';save();renderSetup()});
+  document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-os]');if(!b)return;os=b.dataset.os;store.set('dw-seal-os',os);renderSetup()});
+}
+
+params.has('app')?showPause():showSetup();
+}
+</script>
+</body>
+</html>

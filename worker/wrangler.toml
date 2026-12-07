@@ -1,0 +1,14 @@
+name = "dowizard-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Storage for reminder subscriptions. Create it with:
+#   npx wrangler kv namespace create DW
+# then paste the id it prints below.
+kv_namespaces = [
+  { binding = "DW", id = "PASTE-YOUR-KV-ID-HERE" }
+]
+
+# Check for due reminders every minute.
+[triggers]
+crons = ["* * * * *"]

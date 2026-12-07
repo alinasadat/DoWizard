@@ -1,0 +1,13 @@
+{
+  "name": "Do Wizard",
+  "short_name": "Do Wizard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#B5DEFB",
+  "theme_color": "#B5DEFB",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
