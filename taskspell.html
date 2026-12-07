@@ -167,16 +167,25 @@ const aiReady=()=>!!(claudeSample||CONFIG.proxyUrl||getKey());
 async function ai(prompt,maxTokens=600){
   if(claudeSample){const r=await claudeSample(prompt,{modelTier:'quick'});return r.text}
   const body=JSON.stringify({model:CONFIG.model,max_tokens:maxTokens,messages:[{role:'user',content:prompt}]});
-  const res=CONFIG.proxyUrl
+  let res;
+  try{res=CONFIG.proxyUrl
    ?await fetch(CONFIG.proxyUrl,{method:'POST',headers:{'content-type':'application/json'},body})
-   :await fetch('https://api.anthropic.com/v1/messages',{method:'POST',body,headers:{'content-type':'application/json','x-api-key':getKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});
+   :await fetch('https://api.anthropic.com/v1/messages',{method:'POST',body,headers:{'content-type':'application/json','x-api-key':getKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}})}
+  catch(e){throw{code:'network'}}
   if(res.status===429)throw{code:'rate_limited'};
-  if(res.status===401||res.status===403)throw{code:'bad_key'};
-  if(!res.ok)throw{code:'http'};
+  if(!res.ok){let detail='';try{const j=await res.json();detail=(j.error&&j.error.message)||''}catch(e){}
+    throw{code:res.status===401?'bad_key':res.status===403&&CONFIG.proxyUrl&&!detail?'network':'http',status:res.status,detail}}
   const j=await res.json();
   return (j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
 }
-function aiError(e,what){toast(e&&e.code==='rate_limited'?'Too many requests. Try again in a minute.':e&&e.code==='bad_key'?'Your API key was rejected. Check it in settings.':`Could not ${what}. Check your connection and try again.`)}
+function aiError(e,what){
+  const c=e&&e.code,w=!!CONFIG.proxyUrl;
+  const m=c==='rate_limited'?'Too many requests. Try again in a minute.'
+   :c==='bad_key'?(w?'The Worker\'s Anthropic key was rejected. Run: npx wrangler secret put ANTHROPIC_API_KEY':'Your API key was rejected. Check it in settings.')
+   :c==='network'?(w?'Could not reach the Worker. Check workerUrl in config.js and ALLOWED_ORIGINS in worker.js.':`Could not ${what}. Check your connection and try again.`)
+   :c==='http'?`AI error ${e.status}${e.detail?': '+e.detail:''}`.slice(0,160)
+   :`Could not ${what}. Try again.`;
+  toast(m,7000)}
 
 const seed=()=>[{id:uid(),text:'Clean my desk',done:false,open:true,kids:[
  'Remove everything from the desk surface','Sort items into piles: papers, supplies, personal things','Throw away trash and things you no longer need','Wipe the desk down with a cloth or wipe','Put back only what you use every day','Tidy cables and devices','Add one personal item back in a neat spot'
@@ -233,7 +242,7 @@ function render(){
 }
 
 /* ---- AI ---- */
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),ms)}
 function parseList(text){
   const m=text.match(/\[[\s\S]*\]/);
   if(m){try{const a=JSON.parse(m[0]);if(Array.isArray(a))return a.map(String).map(s=>s.trim()).filter(Boolean)}catch(e){}}
