@@ -50,6 +50,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .close{display:block;width:100%;min-height:48px;border:0;background:none;margin-top:6px;font-weight:700;color:var(--indigo);font-size:17px;text-align:center;line-height:48px;text-decoration:none}
 .note{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 0}
 </style>
+<style>
+#splash{position:fixed;inset:0;z-index:50;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s}
+#splash img{width:132px;height:132px;border-radius:34px;box-shadow:0 7px 0 rgba(63,51,129,.22);animation:pop .5s ease-out}
+#splash b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;line-height:1;color:var(--indigo)}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+</style>
+<div id="splash" hidden aria-hidden="true"><img src="logo.svg" alt=""><b>Do Wizard</b></div>
 <section id="pause" hidden>
   <a class="x" href="./" aria-label="Close and go to Do Wizard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
   <div class="mid">
@@ -206,6 +214,8 @@ function showPause(){
   if(rec.day!==today())rec={day:today(),used:0};
   const left=()=>Math.max(0,max-rec.used);
   $('#pause').hidden=false;document.title='Is this important?';
+  const sp=$('#splash');sp.hidden=false;
+  setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.hidden=true,500)},1100);
 
   function draw(){
     const l=left();
@@ -223,9 +233,9 @@ function showPause(){
   }
   draw();
   if(left()===0)return;
-  const b=$('#openBtn');let n=BREATH;
+  const b=$('#openBtn');let n=BREATH;b.textContent=BREATH?`Breathe… ${BREATH}`:'…';
   const tick=()=>{if(n>0){b.textContent=`Breathe… ${n}`;n--;setTimeout(tick,1000)}else{b.disabled=false;b.textContent=`Open ${app} anyway`}};
-  tick();
+  setTimeout(tick,1100);
   b.addEventListener('click',()=>{
     rec.used++;if(!preview)store.set(key,rec);draw();b.disabled=true;
     if(preview){toast(`Preview: in real use this would open ${app}.`);return}

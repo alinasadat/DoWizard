@@ -27,8 +27,8 @@ self.addEventListener('push', (e) => {
     } catch (err) { /* fall back to the default message */ }
     await self.registration.showNotification(msg.title, {
       body: msg.body,
-      icon: 'icon.png',
-      badge: 'icon.png',
+      icon: 'cat-icon.png',   // the Calendar Cat (Android and desktop; iPhone always shows the app icon)
+      badge: 'cat-badge.png', // small white cat in the Android status bar
       tag: 'dw-cat',
       renotify: true,
       data: { url: msg.url || 'cat.html' },

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <defs>
+    <path id="st5" d="M0-30 8.8-12.1 28.5-9.3 14.3 4.6 17.6 24.3 0 15 -17.6 24.3 -14.3 4.6 -28.5-9.3 -8.8-12.1z"/>
+    <path id="st4" d="M0-16C2-5 5-2 16 0 5 2 2 5 0 16-2 5-5 2-16 0-5-2-2-5 0-16z"/>
+  </defs>
+  <rect width="360" height="360" rx="90" fill="#E2A9EC"/>
+  <path d="M92 262 L166 92 Q176 68 204 62 Q238 56 258 86 Q236 78 220 90 Q206 102 210 126 L268 262 Z" fill="#3F3381"/>
+  <ellipse cx="180" cy="270" rx="128" ry="30" fill="#3F3381"/>
+  <g fill="#FFBA57">
+    <use href="#st5" x="182" y="200"/>
+    <use href="#st4" x="150" y="142"/>
+    <use href="#st4" x="226" y="236" transform="translate(226 236) scale(.7) translate(-226 -236)"/>
+    <use href="#st4" x="286" y="118"/>
+  </g>
+</svg>

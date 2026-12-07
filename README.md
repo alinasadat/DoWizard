@@ -20,6 +20,8 @@ It's plain HTML, CSS and JavaScript. There's no build step.
 | `cat.html` | The Calendar Cat: reminders, today's checklist, notification setup |
 | `sw.js` | Service worker: shows reminders even when the app is closed |
 | `config.js` | **The one setting you edit:** your Worker's address |
+| `cat-icon.png`, `cat-badge.png` | The Calendar Cat's picture on reminder notifications |
+| `logo.svg` | The wizard's-hat logo (homepage title and Screen Seal splash) |
 | `manifest.webmanifest`, `icon.svg`, `icon.png` | Let people add Do Wizard to their home screen so it opens like an app (needed for notifications in Part 3) |
 | `worker/` | Cloudflare Worker: TaskSpell's AI proxy and the reminder sender |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -102,7 +104,7 @@ A website can't block other apps, so Screen Seal uses the phone's own automation
    - **iPhone:** the Shortcuts app (two shortcuts plus one automation per app).
    - **Android:** Tasker or MacroDroid.
 4. When the app opens, the pause screen appears:
-   - **The screen:** "Is this important?", how many opens are left, and a 5-second breathing pause before **Open anyway** unlocks.
+   - **The screen:** "Is this important?", how many opens are left, and a breathing pause you choose (5 seconds by default) before **Open anyway** unlocks.
    - **At 0 opens left:** it shows **Blocked** until tomorrow.
 
 Things to know:
@@ -110,7 +112,7 @@ Things to know:
 - **It's a speed bump, not a lock.** Someone determined can still swipe back to the app. A true lock needs a native app and Apple's Screen Time permission.
 - **Changed a limit?** Copy the link again and update that app's automation, because the limit lives in the link.
 - **Where the count is stored:** opens are counted in the browser the automation opens (Safari on iPhone).
-- **Settings in the code:** change the breathing pause with `BREATH` in `seal.html` and the starter app list with `PRESETS`. App links such as `tiktok://` can change when an app updates. If "Open anyway" stops working, check that app's link.
+- **Breathing pause:** set it on the Screen Seal page (0–60 seconds). Like the daily limit, it's saved in each app's link, so copy the links again after changing it. Change the starter app list with `PRESETS` in `seal.html`. App links such as `tiktok://` can change when an app updates. If "Open anyway" stops working, check that app's link.
 
 ## Try it on your computer
 
