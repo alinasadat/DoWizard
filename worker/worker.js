@@ -4,7 +4,7 @@
 // Setup is in README.md.
 
 // Only your site may call this Worker. Replace with your GitHub Pages address (no path, no trailing slash).
-const ALLOWED_ORIGINS = ["https://YOUR-USERNAME.github.io", "http://localhost:8000"];
+const ALLOWED_ORIGINS = ["https://alinasadat.github.io/DoWizard/", "http://localhost:8000"];
 const MODEL = "claude-haiku-5-5";
 const MAX_TOKENS = 600;
 const DUE_WINDOW = 5; // minutes: a reminder is still sent if the timer ran up to this late
