@@ -3,5 +3,5 @@
 //   workerUrl: 'https://dowizard-proxy.your-name.workers.dev'
 // It turns on TaskSpell's AI without API keys and the Calendar Cat's reminders.
 self.DW_CONFIG = {
-  workerUrl: ''
+  workerUrl: 'https://dowizard-proxy.alinasadat-taskhci.workers.dev'
 };
