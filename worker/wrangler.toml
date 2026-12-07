@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 #   npx wrangler kv namespace create DW
 # then paste the id it prints below.
 kv_namespaces = [
-  { binding = "DW", id = "PASTE-YOUR-KV-ID-HERE" }
+  { binding = "DW", id = "5b6e470f84454718b36ced4c76adb860" }
 ]
 
 # Check for due reminders every minute.
