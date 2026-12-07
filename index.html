@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B5DEFB">
+<title>Do Wizard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif&family=Questrial&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gentle, playful, never pushy: built for ADHD brains
+   IDEA: a spellbook's table of contents; each card is a charm you tap
+   PICTURE: three big flat cards, each holding one simple drawn object
+   COLOUR and TYPE: sky #B5DEFB ground; indigo #3F3381, lilac #E2A9EC, marigold #FFBA57; Instrument Serif title, Cinzel labels, Questrial body
+   LAYOUT: one centred column, label above each card, caption below */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--sky:#B5DEFB;--indigo:#3F3381;--lilac:#E2A9EC;--gold:#FFBA57;--ink:#2a2163;--muted:#4e4785}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Questrial,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,15vw,68px);line-height:1;margin:0 0 28px;text-align:center;color:var(--indigo)}
+</style>
+<main class="wrap">
+<h1>Do Wizard</h1>
+
+<style>
+.charm{display:block;text-decoration:none;color:inherit;margin-bottom:30px}
+.label{display:block;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:22px;line-height:1.2;color:var(--indigo);margin:0 0 10px 4px}
+.card{display:grid;place-items:center;height:156px;border-radius:28px;box-shadow:0 7px 0 rgba(63,51,129,.22);transition:transform .15s,box-shadow .15s}
+.card svg{height:112px;width:auto}
+.charm:hover .card{transform:translateY(-2px);box-shadow:0 9px 0 rgba(63,51,129,.22)}
+.charm:active .card{transform:translateY(4px);box-shadow:0 3px 0 rgba(63,51,129,.22)}
+.cap{display:block;font-size:16px;color:var(--muted);margin:12px 4px 0}
+.c1{background:var(--gold)}.c2{background:var(--lilac)}.c3{background:var(--indigo)}
+.card svg{animation:bob 4s ease-in-out infinite}
+.c2 svg{animation-delay:-1.3s}.c3 svg{animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+</style>
+
+<a class="charm" href="taskspell.html">
+  <span class="label">TaskSpell</span>
+  <span class="card c1">
+    <svg viewBox="0 0 120 120" role="img" aria-label="A magic wand">
+      <line x1="30" y1="96" x2="76" y2="50" stroke="#3F3381" stroke-width="13" stroke-linecap="round"/>
+      <line x1="76" y1="50" x2="88" y2="38" stroke="#E2A9EC" stroke-width="13" stroke-linecap="round"/>
+      <g stroke="#3F3381" stroke-width="5" stroke-linecap="round">
+        <line x1="92" y1="16" x2="92" y2="26"/><line x1="108" y1="32" x2="118" y2="32"/><line x1="104" y1="20" x2="110" y2="14"/>
+      </g>
+    </svg>
+  </span>
+  <span class="cap">A little bit of magic to help you finish tasks</span>
+</a>
+
+<a class="charm" href="seal.html">
+  <span class="label">Screen Seal</span>
+  <span class="card c2">
+    <svg viewBox="0 0 120 120" role="img" aria-label="A padlock with sparkles">
+      <defs><path id="spk" d="M0-9C1-3 3-1 9 0 3 1 1 3 0 9-1 3-3 1-9 0-3-1-1-3 0-9z"/></defs>
+      <path d="M44 56V44a16 16 0 0 1 32 0v12" fill="none" stroke="#3F3381" stroke-width="10" stroke-linecap="round"/>
+      <rect x="34" y="54" width="52" height="44" rx="10" fill="#3F3381"/>
+      <circle cx="60" cy="72" r="6" fill="#E2A9EC"/><rect x="57" y="74" width="6" height="12" rx="3" fill="#E2A9EC"/>
+      <g fill="#3F3381"><use href="#spk" x="18" y="34"/><use href="#spk" x="100" y="26"/><use href="#spk" x="104" y="84"/><use href="#spk" x="14" y="88"/></g>
+    </svg>
+  </span>
+  <span class="cap">Distracted by an app? The Screen Seal can help...</span>
+</a>
+
+<a class="charm" href="cat.html">
+  <span class="label">The Calendar Cat</span>
+  <span class="card c3">
+    <svg viewBox="0 0 120 120" role="img" aria-label="A sitting cat">
+      <path d="M78 100c18 0 26-10 22-22" fill="none" stroke="#B5DEFB" stroke-width="8" stroke-linecap="round"/>
+      <path d="M38 102c-2-22 6-40 22-40s24 18 22 40z" fill="#B5DEFB"/>
+      <path d="M38 50l-2-26 16 12zM82 50l2-26-16 12z" fill="#B5DEFB" stroke="#B5DEFB" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="50" rx="24" ry="20" fill="#B5DEFB"/>
+      <circle cx="51" cy="49" r="3.5" fill="#3F3381"/><circle cx="69" cy="49" r="3.5" fill="#3F3381"/>
+      <path d="M57 57l3 2 3-2" fill="none" stroke="#3F3381" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="cap">Your little familiar to help you plan your days.</span>
+</a>
+</main>
+</body>
+</html>
